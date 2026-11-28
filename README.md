@@ -1,97 +1,45 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FrameTown
 
-# Getting Started
+An Android-first React Native app planned for personal phone-photo backup and, later, other background jobs. The intended destination is the user's Google Photos account. Provider suitability and real-device behavior must be established before promising automatic backup.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+**Current state:** a starter app with a disconnected home screen. No Google sign-in, media access, uploads, database, background worker, or deletion exists. Android is the first target; the iOS starter is retained but is not validated.
 
-## Step 1: Start Metro
+## Start here
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- [Project index](docs/INDEX.md): reading order, current status, and file map.
+- [Agent and contributor rules](AGENTS.md): development and consistency rules.
+- [Architecture](docs/ARCHITECTURE.md): actual structure and intended boundaries.
+- [Backup plan](docs/BACKUP_PLAN.md): provider constraints, milestones, unresolved choices, and edge cases.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Local development
 
-```sh
-# Using npm
+Use npm and the committed lockfile. Node >=22.11.0 is required. Android builds also need the React Native-compatible JDK, Android SDK/NDK versions declared in `android/build.gradle`, and a device/emulator. See the [React Native environment guide](https://reactnative.dev/docs/set-up-your-environment). Do not change SDK versions merely to match a local machine.
+
+```powershell
+npm ci
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+In a second terminal from the repository root:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```powershell
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+Checks:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```powershell
+npm run lint
+npm run typecheck
+node node_modules/jest/bin/jest.js --runInBand
 ```
 
-Then, and every time you update your native dependencies, run:
+Build an Android debug APK from `android` with `./gradlew.bat assembleDebug`. This is separate from JavaScript checks and requires the native toolchain. Google integration will additionally require the user's Cloud/OAuth configuration; none is configured yet. Never send passwords, tokens, or signing keys in chat or commit them.
 
-```sh
-bundle exec pod install
-```
+iOS requires macOS/Xcode and CocoaPods: run `bundle install` at the root, then `bundle exec pod install` from `ios`, then `npm run ios` at the root. iOS background scheduling needs separate design and validation.
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Safety and cleanup scope
 
-```sh
-# Using npm
-npm run ios
+Backup initially means **copy to cloud while retaining phone originals**. Automatic deletion and bidirectional sync are outside the initial scope. Google Account storage is shared with Gmail and Drive; 15 GB is not guaranteed available space. Read the source-backed provider notes in the backup plan before implementing an integration.
 
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The template demo screen/dependency has been removed. Native projects, wrappers, icons, development keystore, lockfile, and tooling remain because they support building/testing the app. Android release signing still uses the starter debug configuration and needs private signing before distribution.

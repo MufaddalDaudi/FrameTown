@@ -66,6 +66,14 @@ yarn-error.log
 # testing
 /coverage
 
+# Local credentials and private media (never commit personal photos)
+.env
+.env.*
+!.env.example
+credentials/
+private-media/
+*.jks
+
 # Yarn
 .yarn/*
 !.yarn/patches
